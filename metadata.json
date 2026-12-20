@@ -1,0 +1,6 @@
+{
+  "name": "Atelier - Design Agency Hero",
+  "description": "Fullscreen hero landing page for Atelier design agency with animated mobile menu and looping video background.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
