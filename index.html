@@ -1,18 +1,876 @@
-<!doctype html>
-<html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#101b17" />
-    <title>MAXI'S SMART CLEAN | Robots de nettoyage professionnel</title>
-    <meta name="description" content="Découvrez MAXI'S SMART CLEAN : un concept de robots autonomes de nettoyage professionnel en trois gammes, Start, Pro et Premium." />
-    <meta property="og:title" content="MAXI'S SMART CLEAN | La propreté entre dans une nouvelle ère" />
-    <meta property="og:description" content="Trois gammes de robots autonomes pour le nettoyage professionnel." />
-    <meta property="og:type" content="website" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MAXIS Smart Clean — Robots de nettoyage autonomes</title>
+<meta name="claude:search" content="Website for MAXIS Smart Clean, a Moroccan brand of autonomous cleaning robots. A bright, premium white-and-navy page with a video of a robot vacuum controlled from a phone in a marble living room, a photo grid of what the robot does, the brand's history since 2001, three robot families, B2B and B2C markets, a map of four cities, Vision 2030 goals and a demo booking form. Available in French, Arabic and English.">
+<meta name="description" content="Marque marocaine depuis 2001, MAXIS conçoit des robots de nettoyage autonomes pour les foyers, les hôtels, les centres commerciaux et les entreprises.">
+<meta name="theme-color" content="#f6f5f1">
+<link rel="icon" href="media/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f6f5f1;--white:#fff;--ink:#0e1730;--ink2:#1b2747;--mute:#5d6679;--line:rgba(14,23,48,.1);--aqua:#11a3b6;--aqua-l:#dff4f6;--navy:#0b1122;--serif:"Instrument Serif","Times New Roman",serif;--sans:Inter,system-ui,sans-serif;--ease:cubic-bezier(.22,1,.36,1);--pad:clamp(18px,4.2vw,56px);--r:22px}
+[dir=rtl]{--serif:Amiri,"Times New Roman",serif;--sans:"IBM Plex Sans Arabic",Inter,system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--aqua);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+.h{font-family:var(--serif);font-weight:400;font-size:clamp(2.3rem,4.8vw,4.1rem);line-height:1.04;letter-spacing:-.015em;max-width:17ch}
+.h em{font-style:italic;color:var(--aqua)}
+[dir=rtl] .h{line-height:1.3;letter-spacing:0}
+.kick{font-size:.88rem;font-weight:500;color:var(--aqua);margin-bottom:14px}
+.lead{color:var(--mute);font-weight:400;font-size:clamp(1rem,1.4vw,1.14rem);max-width:56ch;margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:999px;font-size:.95rem;font-weight:500;border:1px solid var(--line);background:var(--white);color:var(--ink);transition:background .3s,transform .35s var(--ease),box-shadow .3s;min-height:46px;text-decoration:none}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -12px rgba(14,23,48,.35)}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.aqua{background:var(--aqua);border-color:var(--aqua);color:#fff}
+.btn.glass{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff;backdrop-filter:blur(14px)}
+.btn svg{width:16px;height:16px;flex:none}[dir=rtl] .btn .arr{transform:scaleX(-1)}
+.dot{width:24px;height:24px;border-radius:50%;background:var(--aqua);display:grid;place-items:center}.dot svg{width:9px;height:9px}
+.sec{padding:clamp(90px,13vh,140px) 0 0}
+.note{font-size:.78rem;color:var(--mute);margin-top:12px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i,0)*.08s)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<style>
+.splash{position:fixed;inset:0;z-index:50;background:var(--navy);display:grid;place-items:center;transition:opacity .9s var(--ease),visibility 0s 1s}
+.splash img{height:min(260px,40vh);width:auto;animation:lg 1.3s var(--ease) both}
+@keyframes lg{from{opacity:0;transform:scale(.94);filter:blur(10px)}}
+body.go .splash{opacity:0;visibility:hidden}
+</style>
+<div class="splash" aria-hidden="true"><img src="media/logo-full.png" alt=""></div>
+
+<!-- HEADER -->
+<style>
+header{position:fixed;top:12px;left:var(--pad);right:var(--pad);z-index:20;padding:10px 12px 10px 18px;padding-top:calc(10px + env(safe-area-inset-top,0px));display:flex;align-items:center;justify-content:space-between;gap:16px;border-radius:999px;background:rgba(255,255,255,.72);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.7);box-shadow:0 10px 40px -20px rgba(14,23,48,.35);max-width:1240px;margin:0 auto}
+[dir=rtl] header{padding:10px 18px 10px 12px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}
+.logo img{height:34px;width:auto;filter:brightness(0) saturate(100%) invert(9%) sepia(30%) saturate(2400%) hue-rotate(205deg)}
+.logo span{font-family:"Instrument Serif",serif;font-size:1.4rem;letter-spacing:.16em;line-height:1}
+.nav{display:flex;gap:clamp(14px,1.8vw,26px)}
+.nav a{color:var(--mute);text-decoration:none;font-size:.9rem;padding:6px 0;position:relative;transition:color .25s}
+.nav a:hover,.nav a.act{color:var(--ink)}
+.nav a.act::after{content:"";position:absolute;left:50%;bottom:-4px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--aqua)}
+.hr{display:flex;align-items:center;gap:8px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:rgba(255,255,255,.6)}
+.lang button{font-size:.76rem;font-weight:600;padding:6px 10px;border-radius:999px;color:var(--mute);min-width:36px;min-height:32px}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+.hr .btn{min-height:40px;padding:8px 16px}
+.burger{display:none;width:44px;height:44px;align-items:center;justify-content:center;border-radius:50%}
+.burger svg{width:22px;height:22px}
+.menu{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column;padding:calc(22px + env(safe-area-inset-top,0px)) 24px calc(24px + env(safe-area-inset-bottom,0px));opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .4s var(--ease),transform .5s var(--ease),visibility 0s .5s}
+.menu.open{opacity:1;visibility:visible;transform:none;transition:opacity .4s var(--ease),transform .5s var(--ease)}
+.menu .top{display:flex;justify-content:space-between;align-items:center}
+.menu nav{flex:1;display:flex;flex-direction:column;justify-content:center}
+.menu nav a{font-family:var(--serif);font-size:clamp(2.2rem,10vw,3.2rem);color:var(--ink);text-decoration:none;padding:8px 0;border-bottom:1px solid var(--line)}
+@media(max-width:1000px){.nav,.hr>.btn{display:none}.burger{display:flex}}
+</style>
+<header id="hd">
+  <a class="logo" href="#top" aria-label="MAXIS"><img src="media/logo-mark.png" alt=""><span>MAXIS</span></a>
+  <nav class="nav" aria-label="Main">
+    <a href="#histoire" data-i="n1">Histoire</a><a href="#robots" data-i="n2">Robots</a><a href="#marches" data-i="n3">Marchés</a><a href="#techno" data-i="n4">Technologie</a><a href="#vision" data-i="n5">Vision 2030</a><a href="#app" data-i="n6">Application</a>
+  </nav>
+  <div class="hr">
+    <div class="lang" role="group" aria-label="Langue"><button data-l="fr" aria-pressed="true">FR</button><button data-l="ar" aria-pressed="false">ع</button><button data-l="en" aria-pressed="false">EN</button></div>
+    <a class="btn dark" href="#demo" data-i="cta">Réserver une démo</a>
+    <button class="burger" id="burger" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M10 17h10"/></svg></button>
+  </div>
+</header>
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="top"><span class="logo"><img src="media/logo-mark.png" alt=""><span>MAXIS</span></span><button class="burger" style="display:flex" id="mx" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <nav><a href="#histoire" data-i="n1">Histoire</a><a href="#robots" data-i="n2">Robots</a><a href="#marches" data-i="n3">Marchés</a><a href="#techno" data-i="n4">Technologie</a><a href="#vision" data-i="n5">Vision 2030</a><a href="#app" data-i="n6">Application</a></nav>
+  <a class="btn dark" href="#demo" style="justify-content:center;padding:15px" data-i="cta">Réserver une démo</a>
+</div>
+
+<!-- STORY (scroll-driven 3D) -->
+<style>
+.story{position:relative;height:620vh;background:#e9e6df}
+.stk{position:sticky;top:0;height:100svh;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stk::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(246,245,241,.85),rgba(246,245,241,.35) 34%,transparent 55%),linear-gradient(0deg,rgba(246,245,241,.55),transparent 22%)}
+[dir=rtl] .stk::after{background:linear-gradient(270deg,rgba(246,245,241,.85),rgba(246,245,241,.35) 34%,transparent 55%),linear-gradient(0deg,rgba(246,245,241,.55),transparent 22%)}
+.nogl #gl{display:none}.nogl .stk{background:center/cover url(media/hero2-poster.jpg)}
+.sp{position:absolute;z-index:2;inset-inline-start:max(var(--pad),calc((100vw - 1240px)/2 + var(--pad)));bottom:clamp(90px,16vh,150px);max-width:min(560px,86vw);opacity:0;transform:translateY(24px);transition:opacity .5s var(--ease),transform .7s var(--ease);pointer-events:none}
+.sp.on{opacity:1;transform:none;pointer-events:auto}
+.sp .k{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;font-size:.78rem;font-weight:500;background:rgba(255,255,255,.85);border:1px solid var(--line)}
+.sp .k i{width:7px;height:7px;border-radius:50%;background:var(--aqua);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(17,163,182,.6)}70%{box-shadow:0 0 0 8px rgba(17,163,182,0)}100%{box-shadow:0 0 0 0 rgba(17,163,182,0)}}
+.sp h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(3rem,7.2vw,6.6rem);line-height:.92;letter-spacing:.005em;margin-top:16px;color:var(--ink)}
+.sp h2 em{font-style:normal;color:var(--aqua)}
+[dir=rtl] .sp h2{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:600;text-transform:none;line-height:1.15;font-size:clamp(2.4rem,6vw,5rem)}
+.sp p{margin-top:16px;font-size:clamp(1rem,1.35vw,1.15rem);color:var(--ink2);max-width:42ch}
+.sp .slogan{font-family:Amiri,serif;font-size:1.35rem;margin-top:8px;width:fit-content}
+.sp .hcta{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap}
+.hud{position:absolute;z-index:2;inset-inline-end:max(var(--pad),calc((100vw - 1240px)/2 + var(--pad)));bottom:clamp(24px,4vh,40px);display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:18px;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);border:1px solid var(--line);font-size:.82rem;color:var(--mute)}
+.hud b{color:var(--ink);font-size:1.05rem;font-variant-numeric:tabular-nums;display:block;line-height:1.1}
+.hud div{padding:0 8px}.hud div+div{border-inline-start:1px solid var(--line)}
+.hud .st{display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:500}
+.hud .st i{width:8px;height:8px;border-radius:50%;background:var(--aqua);box-shadow:0 0 10px var(--aqua)}
+.steps{position:absolute;z-index:2;inset-inline-end:max(var(--pad),calc((100vw - 1240px)/2 + var(--pad)));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}
+.steps i{width:4px;height:26px;border-radius:4px;background:rgba(14,23,48,.15);transition:background .4s,height .4s}
+.steps i.on{background:var(--ink);height:40px}
+.hint{position:absolute;z-index:2;left:50%;bottom:22px;transform:translateX(-50%);font-size:.8rem;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:8px;transition:opacity .4s}
+.hint i{width:22px;height:34px;border-radius:12px;border:1.5px solid var(--mute);position:relative}
+.hint i::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--mute);animation:wheel 1.6s var(--ease) infinite}
+@keyframes wheel{to{transform:translateY(10px);opacity:0}}
+@media(max-width:760px){.stk::after{background:linear-gradient(180deg,rgba(246,245,241,0) 30%,rgba(246,245,241,.9) 72%)}[dir=rtl] .stk::after{background:linear-gradient(180deg,rgba(246,245,241,0) 30%,rgba(246,245,241,.9) 72%)}.sp{bottom:110px}.steps{display:none}.hud{left:var(--pad);right:var(--pad);justify-content:space-between;bottom:18px}.hint{display:none}.sp h2{font-size:clamp(2.6rem,12vw,3.6rem)}}
+</style>
+<section class="story" id="top" aria-label="MAXIS en action">
+  <div class="stk">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="sp on" data-a="0" data-b=".13">
+      <span class="k"><i></i>Smart Clean · Autonomous Robotics</span>
+      <h2 data-i="h1x">La propreté <em>devient</em> intelligente</h2>
+      <p data-i="hsub">Marque marocaine depuis 2001, MAXIS conçoit des robots de nettoyage autonomes pour les foyers, les hôtels, les centres commerciaux et les entreprises.</p>
+      <p class="slogan" lang="ar" dir="rtl">النظافة… أسلوب حياة</p>
+      <div class="hcta"><a class="btn dark" href="#choisir"><span data-i="b1">Découvrir les robots</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button class="btn" data-reel><span class="dot"><svg viewBox="0 0 10 10" fill="#fff"><path d="M2 1l7 4-7 4z"/></svg></span><span data-i="b2">Voir le film</span></button></div>
+    </div>
+    <div class="sp" data-a=".15" data-b=".36"><h2 data-i="sp2t">Il cartographie <em>chaque pièce</em></h2><p data-i="sp2d">Lidar et IA dessinent le plan de la maison dès le premier passage, puis le robot trace sa route.</p></div>
+    <div class="sp" data-a=".38" data-b=".58"><h2 data-i="sp3t">Sous les meubles. <em>Sur les tapis.</em></h2><p data-i="sp3d">Un profil bas qui passe sous le canapé et la table, une puissance qui s’adapte à chaque surface.</p></div>
+    <div class="sp" data-a=".60" data-b=".80"><h2 data-i="sp4t">Aspire. Lave. <em>Fait briller.</em></h2><p data-i="sp4d">Poussière, miettes et traces disparaissent en un seul programme.</p></div>
+    <div class="sp" data-a=".83" data-b="1.01"><h2 data-i="sp5t">Puis il rentre <em>se recharger.</em></h2><p data-i="sp5d">Mission terminée. Vous n’avez rien eu à faire.</p><div class="hcta"><a class="btn dark" href="#choisir"><span data-i="sp5c">Choisir mon robot</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+    <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    <div class="hud" aria-live="off"><div class="st"><i></i><span id="hs" data-i="hs0">Sur sa base</span></div><div><b id="ha">0 m²</b><span data-i="hcl">nettoyés</span></div><div><b id="hb">100%</b><span data-i="hbt">batterie</span></div></div>
+    <div class="hint" id="hint"><i></i><span data-i="scroll">Faire défiler</span></div>
+  </div>
+</section>
+
+<!-- CHOOSE (product stage) -->
+<style>
+.choose{position:relative;background:radial-gradient(ellipse 55% 45% at 50% 38%,rgba(127,216,227,.22),transparent 70%),repeating-linear-gradient(90deg,#0d1a33 0 22px,#12264a 22px 30px,#0b1630 30px 52px,#163058 52px 58px),#0b1122;color:#f6f1e8;overflow:hidden}
+.choose::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,17,34,.6),rgba(11,17,34,0) 28%,rgba(11,17,34,0) 50%,#0b1122 74%);pointer-events:none}
+.ch-head{position:relative;z-index:2;padding-top:clamp(90px,14vh,130px);display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.ch-head h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(2.8rem,6.4vw,5.6rem);line-height:.95}
+.ch-head h2 em{font-style:normal;color:#7fd8e3}
+[dir=rtl] .ch-head h2{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:600;text-transform:none;line-height:1.2}
+.ch-head p{color:rgba(246,241,232,.7);margin-top:10px}
+.ch-nav{display:flex;gap:8px}
+.ch-nav button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.22);display:grid;place-items:center;color:#fff;transition:background .3s}
+.ch-nav button:hover{background:rgba(255,255,255,.12)}
+.ch-nav svg{width:18px;height:18px}[dir=rtl] .ch-nav svg{transform:scaleX(-1)}
+.stg{position:relative;z-index:1;height:clamp(380px,56vh,560px);margin-top:10px;touch-action:pan-y;user-select:none}
+.stg::before{content:"";position:absolute;left:50%;top:-8%;width:min(520px,70vw);height:110%;transform:translateX(-50%);background:conic-gradient(from 180deg at 50% 0,transparent 160deg,rgba(214,244,250,.16) 172deg,rgba(214,244,250,.22) 180deg,rgba(214,244,250,.16) 188deg,transparent 200deg);pointer-events:none;filter:blur(2px)}
+.floor{position:absolute;left:50%;bottom:10%;width:min(640px,86vw);height:90px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at center,rgba(127,216,227,.28),rgba(127,216,227,.06) 55%,transparent 70%);box-shadow:inset 0 0 0 1.5px rgba(127,216,227,.55)}
+.prd{position:absolute;left:50%;bottom:calc(10% + 30px);width:min(500px,62vw);transform:translateX(calc(-50% + var(--x,0px))) scale(var(--s,1));transform-origin:50% 100%;transition:transform 1s var(--ease),opacity .8s var(--ease),filter .8s;cursor:pointer;opacity:var(--o,1);filter:brightness(var(--b,1)) drop-shadow(0 30px 30px rgba(0,0,0,.45))}
+.prd img{width:100%;height:auto;display:block;-webkit-box-reflect:below -2px linear-gradient(transparent 72%,rgba(255,255,255,.18))}
+.prd.off{transform:translateX(calc(-50% + 110vw)) scale(.8);opacity:0}
+[dir=rtl] .prd.off{transform:translateX(calc(-50% - 110vw)) scale(.8)}
+.dots{position:relative;z-index:2;display:flex;justify-content:center;gap:8px;margin-top:-6px}
+.dots button{min-width:44px;height:44px;display:grid;place-items:center}
+.dots i{display:block;width:26px;height:4px;border-radius:4px;background:rgba(255,255,255,.22);transition:background .3s,width .3s}
+.dots button[aria-current=true] i{background:#7fd8e3;width:44px}
+.ch-panel{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:clamp(18px,3vw,40px);align-items:end;padding:26px 0 clamp(60px,10vh,100px);border-top:1px solid rgba(255,255,255,.12);margin-top:18px}
+.ch-panel small{font-size:.8rem;color:#7fd8e3;font-weight:500}
+.ch-panel h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(2rem,3.4vw,2.8rem);line-height:1;margin-top:6px}
+.ch-panel p{color:rgba(246,241,232,.72);margin-top:8px;max-width:46ch}
+.ch-panel ul{list-style:none;display:grid;gap:8px}
+.ch-panel li{display:flex;gap:10px;align-items:center;font-size:.94rem}
+.ch-panel li svg{width:18px;height:18px;color:#7fd8e3;flex:none}
+.ch-panel .btn{background:#fff;color:var(--ink);border-color:#fff}
+.ch-fade{animation:chf .6s var(--ease)}
+@keyframes chf{from{opacity:0;transform:translateY(10px)}}
+@media(max-width:860px){.ch-panel{grid-template-columns:1fr}.prd{width:min(380px,74vw)}}
+</style>
+<section class="choose" id="choisir" aria-roledescription="carousel">
+  <div class="wrap ch-head">
+    <div><h2 data-i="chT">Choisissez votre <em>MAXIS</em></h2><p data-i="chS">Touchez un robot pour le découvrir.</p></div>
+    <div class="ch-nav"><button id="chP" aria-label="Précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button id="chN" aria-label="Suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+  </div>
+  <div class="stg" id="stg">
+    <div class="floor"></div>
+    <div class="prd off" data-k="0"><img src="media/p-pro.webp" alt="MAXIS Pro S1, balayeuse autonome professionnelle" draggable="false"></div>
+    <div class="prd off" data-k="1"><img src="media/p-r1.webp" alt="MAXIS R1, robot aspirateur" draggable="false"></div>
+    <div class="prd off" data-k="2"><img src="media/p-station.webp" alt="MAXIS R1 Station, robot avec station d’auto-vidage" draggable="false"></div>
+  </div>
+  <div class="dots" id="dots"><button aria-label="1"><i></i></button><button aria-label="2"><i></i></button><button aria-label="3"><i></i></button></div>
+  <div class="wrap"><div class="ch-panel" id="chp">
+    <div><small id="cpK"></small><h3 id="cpT"></h3><p id="cpS"></p></div>
+    <ul id="cpL"></ul>
+    <a class="btn" href="#demo" id="cpB"><span data-i="cta">Réserver une démo</span></a>
+  </div></div>
+</section>
+<script>
+{
+const MODELS={
+ fr:[{k:'Professionnels · B2B',n:'MAXIS Pro S1',s:'Balayeuse autonome pour les grands espaces : centres commerciaux, hôtels, bureaux et sites industriels.',l:['Lidar 3D et caméras','Brosses latérales doubles','Nettoyage de nuit, en autonomie','Arrêt d’urgence et capteurs de sécurité'],p:0},
+     {k:'Maison · B2C',n:'MAXIS R1',s:'Le robot aspirateur et laveur pour la maison, piloté depuis l’application.',l:['Aspiration et lavage','Navigation laser et caméra frontale','Passe sous les meubles','Contrôle par application'],p:1},
+     {k:'Maison · B2C',n:'MAXIS R1 Station',s:'Le R1 avec sa station : il se vide tout seul et reprend sa mission.',l:['Station d’auto-vidage','Retour automatique à la base','Des semaines sans y penser','Contrôle par application'],p:1}],
+ ar:[{k:'المهنيون · B2B',n:'MAXIS Pro S1',s:'آلة كنس ذاتية للفضاءات الكبرى: المراكز التجارية، الفنادق، المكاتب والمواقع الصناعية.',l:['ليدار ثلاثي الأبعاد وكاميرات','فرشاتان جانبيتان','تنظيف ليلي بشكل مستقل','زر توقف طارئ ومستشعرات أمان'],p:0},
+     {k:'المنزل · B2C',n:'MAXIS R1',s:'روبوت الشفط والغسل للمنزل، يُتحكَّم فيه من التطبيق.',l:['شفط وغسل','ملاحة بالليزر وكاميرا أمامية','يمر تحت الأثاث','تحكم عبر التطبيق'],p:1},
+     {k:'المنزل · B2C',n:'MAXIS R1 Station',s:'R1 مع محطته: يفرغ نفسه ويكمل مهمته.',l:['محطة تفريغ ذاتي','عودة تلقائية إلى القاعدة','أسابيع بدون تدخل','تحكم عبر التطبيق'],p:1}],
+ en:[{k:'Professional · B2B',n:'MAXIS Pro S1',s:'Autonomous sweeper for large spaces: malls, hotels, offices and industrial sites.',l:['3D lidar and cameras','Twin side brushes','Overnight, autonomous cleaning','Emergency stop and safety sensors'],p:0},
+     {k:'Home · B2C',n:'MAXIS R1',s:'The vacuum-and-mop robot for the home, controlled from the app.',l:['Vacuum and mop','Laser navigation and front camera','Slips under furniture','App control'],p:1},
+     {k:'Home · B2C',n:'MAXIS R1 Station',s:'The R1 with its station: it empties itself and carries on.',l:['Self-emptying station','Automatic return to base','Weeks without a thought','App control'],p:1}]};
+const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)];
+const items=qa('.prd'),dots=qa('#dots button'),stg=q('#stg');let sel=1,entered=false;
+const ok='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+function lay(){const w=stg.clientWidth,gap=w<700?w*.64:Math.min(w*.36,460),rtl=document.documentElement.dir==='rtl';
+  items.forEach((el,i)=>{const d=(i-sel)*(rtl?-1:1);el.style.setProperty('--x',(d*gap)+'px');el.style.setProperty('--s',d===0?1:.58);el.style.setProperty('--o',d===0?1:.6);el.style.setProperty('--b',d===0?1:.6);el.style.zIndex=d===0?3:1;el.setAttribute('aria-current',d===0)});
+  dots.forEach((b,i)=>b.setAttribute('aria-current',i===sel))}
+function panel(anim){const L=document.documentElement.lang,D=(MODELS[L]||MODELS.fr)[sel];
+  q('#cpK').textContent=D.k;q('#cpT').textContent=D.n;q('#cpS').textContent=D.s;
+  q('#cpL').innerHTML=D.l.map(x=>`<li>${ok}<span></span></li>`).join('');qa('#cpL span').forEach((s,i)=>s.textContent=D.l[i]);
+  if(anim){const p=q('#chp');p.classList.remove('ch-fade');void p.offsetWidth;p.classList.add('ch-fade')}}
+const go=i=>{sel=(i+3)%3;lay();panel(true)};
+items.forEach((el,i)=>el.onclick=()=>go(i));dots.forEach((b,i)=>b.onclick=()=>go(i));
+q('#chP').onclick=()=>go(sel-1);q('#chN').onclick=()=>go(sel+1);
+q('#cpB').addEventListener('click',()=>{const p=q('#prod');if(p)p.value=String(MODELS.fr[sel].p)});
+let sx=null;stg.addEventListener('pointerdown',e=>{sx=e.clientX});stg.addEventListener('pointerup',e=>{if(sx==null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>40){const rtl=document.documentElement.dir==='rtl';go(sel+((d<0)!==rtl?1:-1))}});
+addEventListener('keydown',e=>{const r=q('#choisir').getBoundingClientRect();if(r.top>innerHeight*.5||r.bottom<innerHeight*.5)return;if(e.key==='ArrowRight')go(sel+(document.documentElement.dir==='rtl'?-1:1));if(e.key==='ArrowLeft')go(sel+(document.documentElement.dir==='rtl'?1:-1))});
+new IntersectionObserver(es=>{if(es[0].isIntersecting&&!entered){entered=true;const order=[0,1,2];order.forEach((i,k)=>setTimeout(()=>items[i].classList.remove('off'),matchMedia('(prefers-reduced-motion:reduce)').matches?0:250+k*320))}},{threshold:.25}).observe(stg);
+addEventListener('resize',lay);document.addEventListener('mx-lang',()=>{lay();panel(false)});
+lay();panel(false);
+}
+</script>
+
+<!-- COMPARE -->
+<style>
+.cmp{background:#0b1122;color:#f6f1e8;padding:0 0 clamp(70px,11vh,110px)}
+.cmp h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(2.2rem,4.6vw,3.6rem);line-height:1}
+[dir=rtl] .cmp h2{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:600;text-transform:none;line-height:1.2}
+.cmp h2 em{font-style:normal;color:#7fd8e3}
+.ctab{margin-top:28px;border:1px solid rgba(255,255,255,.12);border-radius:24px;overflow:hidden}
+.ctab table{width:100%;border-collapse:collapse;font-size:.95rem}
+.ctab th,.ctab td{padding:16px 18px;text-align:center;border-bottom:1px solid rgba(255,255,255,.08)}
+.ctab tr:last-child td{border-bottom:0}
+.ctab th:first-child,.ctab td:first-child{text-align:start;color:rgba(246,241,232,.7);font-weight:400}
+.ctab thead th{background:rgba(255,255,255,.04);vertical-align:bottom}
+.ctab thead img{height:86px;width:auto;margin:0 auto 8px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5))}
+.ctab thead b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.03em;font-size:1.1rem;text-transform:uppercase}
+.ctab thead span{display:block;font-size:.76rem;color:rgba(246,241,232,.6);font-weight:400}
+.ctab td svg{width:20px;height:20px;color:#7fd8e3;display:inline-block}
+.ctab td{color:#7fd8e3;font-size:1.1rem;font-weight:600}
+.ctab td.no{color:rgba(246,241,232,.3)}
+.ctab .scroll{overflow-x:auto}
+.ctab table{min-width:620px}
+.cnote{font-size:.76rem;color:rgba(246,241,232,.5);margin-top:12px}
+</style>
+<section class="cmp" id="comparer"><div class="wrap">
+  <h2 class="rv" data-i="cpT">Comparer <em>les modèles</em></h2>
+  <div class="ctab rv"><div class="scroll"><table>
+    <thead><tr><th></th>
+      <th><img src="media/p-pro.webp" alt=""><b>Pro S1</b><span data-i="cu0">Grands espaces</span></th>
+      <th><img src="media/p-r1.webp" alt=""><b>R1</b><span data-i="cu1">Maison</span></th>
+      <th><img src="media/p-station.webp" alt=""><b>R1 Station</b><span data-i="cu2">Maison</span></th></tr></thead>
+    <tbody>
+      <tr><td data-i="cr1">Navigation lidar + caméras</td><td>✓</td><td>✓</td><td>✓</td></tr>
+      <tr><td data-i="cr2">Aspiration</td><td>✓</td><td>✓</td><td>✓</td></tr>
+      <tr><td data-i="cr3">Lavage des sols</td><td class="no">—</td><td>✓</td><td>✓</td></tr>
+      <tr><td data-i="cr4">Brosses latérales doubles, gros débit</td><td>✓</td><td class="no">—</td><td class="no">—</td></tr>
+      <tr><td data-i="cr5">Station d’auto-vidage</td><td class="no">—</td><td class="no">—</td><td>✓</td></tr>
+      <tr><td data-i="cr6">Retour automatique à la base</td><td>✓</td><td>✓</td><td>✓</td></tr>
+      <tr><td data-i="cr7">Pilotage par l’application MAXIS</td><td>✓</td><td>✓</td><td>✓</td></tr>
+      <tr><td data-i="cr8">Gestion de flotte multi-sites</td><td>✓</td><td class="no">—</td><td class="no">—</td></tr>
+    </tbody></table></div></div>
+  <p class="cnote rv" data-i="cpN">Caractéristiques indicatives, à confirmer selon la fiche technique finale.</p>
+</div></section>
+
+<!-- STATS -->
+<style>
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--white);border:1px solid var(--line);border-radius:var(--r);margin-top:clamp(40px,7vh,70px)}
+.stat{padding:28px 26px;border-inline-start:1px solid var(--line)}
+.stat:first-child{border-inline-start:0}
+.stat b{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(2.6rem,4.6vw,4rem);line-height:1;font-variant-numeric:tabular-nums}
+.stat b small{font-size:.55em;color:var(--aqua)}
+.stat span{display:block;margin-top:8px;color:var(--mute);font-size:.9rem;max-width:22ch}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(3){border-inline-start:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}}
+</style>
+<div class="wrap"><div class="stats">
+  <div class="stat rv" style="--i:0"><b data-n="2001" data-plain>0</b><span data-i="s1">Une marque marocaine depuis</span></div>
+  <div class="stat rv" style="--i:1"><b data-n="3">0</b><span data-i="s2">Familles de robots</span></div>
+  <div class="stat rv" style="--i:2"><b data-n="4">0</b><span data-i="s3">Grandes villes couvertes</span></div>
+  <div class="stat rv" style="--i:3"><b data-n="90" data-suf="%">0</b><span data-i="s4">Objectif de satisfaction client d’ici 2030</span></div>
+</div></div>
+
+<!-- ATOUTS (bento) -->
+<style>
+.bento{margin-top:clamp(32px,5vh,52px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(200px,24vw,290px);gap:14px}
+.tile{position:relative;border-radius:var(--r);overflow:hidden;background:#dfe3e7;isolation:isolate}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.tile:hover img{transform:scale(1.05)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(11,17,34,.78));z-index:0}
+.tile div{position:absolute;inset-inline:18px;bottom:16px;z-index:1;color:#fff}
+.tile b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.1}
+.tile span{display:block;font-size:.88rem;opacity:.85;margin-top:4px;max-width:34ch}
+.t1{grid-column:span 2;grid-row:span 2}.t6{grid-column:span 4}
+@media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:220px}.t1{grid-column:span 2;grid-row:span 1;}.t6{grid-column:span 2}}
+@media(max-width:520px){.bento{grid-template-columns:1fr;grid-auto-rows:240px}.t1,.t6{grid-column:auto}}
+</style>
+<section class="sec" id="atouts"><div class="wrap">
+  <p class="kick rv" data-i="fx">Au quotidien</p>
+  <h2 class="h rv" data-i="ftT">Il s’occupe des sols. <em>Vous, du reste.</em></h2>
+  <div class="bento">
+    <figure class="tile t1 rv" style="--i:0"><img src="media/r-x61.jpg" alt="Robot aspirateur ramassant des débris sur un parquet" loading="lazy" style="object-position:20% 70%"><div><b data-i="g1t">Aspiration puissante</b><span data-i="g1d">Miettes, poussière et poils ramassés en un seul passage.</span></div></figure>
+    <figure class="tile rv" style="--i:1"><img src="media/r-d24.jpg" alt="Robot lavant un sol en carrelage" loading="lazy"><div><b data-i="g2t">Lavage des sols</b><span data-i="g2d">Carrelage et marbre lavés, sans traces.</span></div></figure>
+    <figure class="tile rv" style="--i:2"><img src="media/r-x96.jpg" alt="Robot passant sous un lit" loading="lazy"><div><b data-i="g3t">Sous les meubles</b><span data-i="g3d">Un profil bas qui passe sous les lits et les canapés.</span></div></figure>
+    <figure class="tile rv" style="--i:3"><img src="media/r-d193.jpg" alt="Robot sur un tapis de salon" loading="lazy"><div><b data-i="g4t">Tapis</b><span data-i="g4d">Il reconnaît les tapis et adapte sa puissance.</span></div></figure>
+    <figure class="tile rv" style="--i:4"><img src="media/r-x121.jpg" alt="Robot revenant à sa station" loading="lazy"><div><b data-i="g5t">Retour à la base</b><span data-i="g5d">Il se recharge seul et reprend là où il s’est arrêté.</span></div></figure>
+    <figure class="tile t6 rv" style="--i:5"><img src="media/r-c8.jpg" alt="Robot piloté depuis un téléphone" loading="lazy" style="object-position:60% 50%"><div><b data-i="g6t">Piloté depuis votre téléphone</b><span data-i="g6d">Lancez, programmez et suivez le nettoyage à distance.</span></div></figure>
+  </div>
+  <p class="note rv" data-i="ill">Visuels d’illustration.</p>
+</div></section>
+
+<!-- ROBOTS (dark band) -->
+<style>
+.band{background:var(--navy);color:#f6f1e8;margin-top:clamp(90px,13vh,140px);padding:clamp(80px,12vh,130px) 0;border-radius:36px 36px 0 0}
+.band .lead{color:rgba(246,241,232,.7)}
+.band .h em{color:#7fd8e3}
+.band .kick{color:#7fd8e3}
+.pgrid{margin-top:clamp(32px,5vh,52px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:16px;height:clamp(480px,62vh,620px)}
+.card{position:relative;overflow:hidden;border-radius:var(--r);background:#121a31;text-align:start;isolation:isolate;display:block;width:100%;height:100%;color:#fff}
+.card.big{grid-row:1/3}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.card:hover img{transform:scale(1.05)}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(6,9,18,.85));z-index:0}
+.cap{position:absolute;inset-inline:22px;bottom:20px;z-index:1}
+.cap small{display:inline-block;font-size:.74rem;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(10px)}
+.cap strong{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(1.6rem,2.6vw,2.4rem);line-height:1.1;margin-top:8px}
+.cap span{display:block;color:rgba(255,255,255,.75);font-size:.92rem;max-width:42ch;margin-top:4px}
+.arw{position:absolute;top:16px;inset-inline-end:16px;z-index:1;width:42px;height:42px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;transform:rotate(-45deg);transition:transform .5s var(--ease)}
+.card:hover .arw{transform:none}.arw svg{width:17px;height:17px}
+[dir=rtl] .arw{transform:rotate(-135deg)}[dir=rtl] .card:hover .arw{transform:scaleX(-1)}
+@media(max-width:820px){.pgrid{grid-template-columns:1fr;grid-template-rows:none;height:auto}.card,.card.big{grid-row:auto;height:min(78vw,380px)}}
+/* tech inside dark */
+.tech{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center;margin-top:clamp(28px,5vh,48px)}
+.tech figure{border-radius:var(--r);overflow:hidden;aspect-ratio:792/400;background:#111830}
+.tech figure img{width:100%;height:100%;object-fit:cover}
+.flow{list-style:none}
+.flow li{display:grid;grid-template-columns:50px minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid rgba(255,255,255,.1)}
+.flow li:last-child{border-bottom:1px solid rgba(255,255,255,.1)}
+.flow .ico{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.18);display:grid;place-items:center;transition:background .4s,color .4s}
+.flow li:hover .ico{background:#7fd8e3;color:var(--navy);border-color:#7fd8e3}
+.flow svg{width:22px;height:22px}
+.flow strong{font-family:var(--serif);font-weight:400;font-size:1.55rem;line-height:1.1;display:block}
+.flow p{color:rgba(246,241,232,.65);font-size:.95rem;margin-top:4px}
+.feat{margin-top:clamp(36px,6vh,60px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.feat div{padding:24px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09)}
+.feat b{font-family:var(--serif);font-weight:400;font-size:1.5rem;display:block}
+.feat p{color:rgba(246,241,232,.65);font-size:.92rem;margin-top:6px}
+@media(max-width:860px){.tech{grid-template-columns:1fr}.feat{grid-template-columns:1fr}}
+</style>
+<div class="band">
+<section id="robots"><div class="wrap">
+  <p class="kick rv" data-i="k2">La gamme</p>
+  <h2 class="h rv" data-i="t2">Trois familles de robots, <em>deux marchés.</em></h2>
+  <p class="lead rv" data-i="l2">Des machines professionnelles pour les grands espaces, des robots domestiques pour la maison, et l’intelligence embarquée qui les relie.</p>
+  <div class="pgrid">
+    <button class="card big rv" data-p="0" style="--i:0"><img src="media/mall.jpg" alt="Robot balayeur MAXIS dans un centre commercial"><span class="arw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="cap"><small>B2B</small><strong data-i="p0t">Robots professionnels</strong><span data-i="p0s">Autolaveuses et balayeuses autonomes pour centres commerciaux, hôtels et grands sites.</span></span></button>
+    <button class="card rv" data-p="1" style="--i:1"><img src="media/p-r1-bg.jpg" alt="Robot aspirateur MAXIS R1"><span class="arw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="cap"><small>B2C</small><strong data-i="p1t">Robots aspirateurs</strong><span data-i="p1s">Aspiration et lavage automatiques pour la maison.</span></span></button>
+    <button class="card rv" data-p="2" style="--i:2"><img src="media/sensors.jpg" alt="Vue en coupe des capteurs du robot"><span class="arw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="cap"><small>IA</small><strong data-i="p2t">Équipements intelligents</strong><span data-i="p2s">Lidar, caméras et IA embarquée.</span></span></button>
+  </div>
+</div></section>
+
+<section class="sec" id="techno"><div class="wrap">
+  <p class="kick rv" data-i="k4">Technologie</p>
+  <h2 class="h rv" data-i="t4">Conçu et assemblé <em>au Maroc.</em></h2>
+  <p class="lead rv" data-i="l4">Une ambition industrielle marocaine : de la conception à l’assemblage, avec des partenaires internationaux pour les composants technologiques.</p>
+  <div class="tech">
+    <figure class="rv"><img src="media/design.jpg" alt="Design industriel du robot MAXIS" loading="lazy"></figure>
+    <ol class="flow">
+      <li class="rv" style="--i:0"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></span><div><strong data-i="f1t">Conception</strong><p data-i="f1d">Forme, capteurs et accès de maintenance pensés ensemble, pour les sols et les usages marocains.</p></div></li>
+      <li class="rv" style="--i:1"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span><div><strong data-i="f2t">Développement IA</strong><p data-i="f2d">Cartographie, localisation et planification de trajets pour travailler parmi le public.</p></div></li>
+      <li class="rv" style="--i:2"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span><div><strong data-i="f3t">Assemblage au Maroc</strong><p data-i="f3d">Montage et contrôle qualité localement, en développant progressivement les compétences locales.</p></div></li>
+      <li class="rv" style="--i:3"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><div><strong data-i="f4t">Partenariats internationaux</strong><p data-i="f4d">Les meilleurs composants technologiques, intégrés dans un produit marocain.</p></div></li>
+    </ol>
+  </div>
+  <div class="feat">
+    <div class="rv" style="--i:0"><b data-i="x1t">Navigation intelligente</b><p data-i="x1d">Lidar et caméras repèrent personnes et obstacles pour un trajet sûr, en temps réel.</p></div>
+    <div class="rv" style="--i:1"><b data-i="x2t">Nettoyage automatique</b><p data-i="x2d">Aspiration, lavage, retour à la base : le robot gère sa mission du début à la fin.</p></div>
+    <div class="rv" style="--i:2"><b data-i="x3t">Pilotage par application</b><p data-i="x3d">Programmes, cartes, rapports et alertes depuis l’application MAXIS.</p></div>
+  </div>
+</div></section>
+</div>
+
+<!-- MARCHÉS -->
+<style>
+.tabs{display:inline-flex;margin-top:28px;border:1px solid var(--line);border-radius:999px;padding:4px;background:var(--white)}
+.tabs button{padding:10px 20px;border-radius:999px;font-size:.92rem;font-weight:500;color:var(--mute);min-height:44px}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff}
+.mk{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center;background:var(--white);border:1px solid var(--line);border-radius:28px;padding:clamp(14px,2vw,20px)}
+.mk figure{border-radius:20px;overflow:hidden;aspect-ratio:4/3}
+.mk figure img{width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.mk>div{padding:clamp(6px,2vw,24px)}
+.mk h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.1}
+.mk .who{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.mk .who span{padding:7px 13px;border-radius:999px;background:var(--bg);font-size:.86rem}
+.needs{list-style:none;margin-top:22px;display:grid;gap:10px}
+.needs li{display:flex;gap:12px;align-items:center}
+.needs svg{width:22px;height:22px;flex:none;color:var(--aqua)}
+.mk .act{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);color:var(--mute)}
+@media(max-width:820px){.mk{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="marches"><div class="wrap">
+  <p class="kick rv" data-i="k3">Segmentation & ciblage</p>
+  <h2 class="h rv" data-i="t3">Deux marchés <em>complémentaires.</em></h2>
+  <div class="tabs rv" role="tablist"><button role="tab" aria-selected="true" data-m="0" data-i="m0">B2B · Professionnels</button><button role="tab" aria-selected="false" data-m="1" data-i="m1">B2C · Particuliers</button></div>
+  <div class="mk rv" role="tabpanel">
+    <figure><img id="mki" src="media/mall.jpg" alt=""></figure>
+    <div><h3 id="mkh"></h3><div class="who" id="mkw"></div><ul class="needs" id="mkn"></ul><p class="act" id="mka"></p></div>
+  </div>
+</div></section>
+
+<!-- HISTOIRE -->
+<style>
+.tl{margin-top:clamp(32px,5vh,52px);display:grid;grid-template-columns:repeat(6,minmax(250px,1fr));gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin}
+.ev{scroll-snap-align:start;background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:12px 12px 20px}
+.ev figure{aspect-ratio:4/3;overflow:hidden;border-radius:14px;background:#ddd}
+.ev img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .6s}
+.ev:hover img,.ev:last-child img{filter:none}
+.yr{display:inline-block;margin:14px 6px 0;font-weight:600;font-size:.8rem;padding:3px 10px;background:var(--aqua-l);color:#0b7685;border-radius:999px}
+.ev h3{font-family:var(--serif);font-weight:400;font-size:1.5rem;line-height:1.15;margin:8px 6px 0}
+.ev p{font-size:.92rem;color:var(--mute);margin:6px 6px 0}
+.tlnav{display:flex;gap:8px}
+.tlnav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--white);display:grid;place-items:center}
+.tlnav svg{width:18px;height:18px}[dir=rtl] .tlnav svg{transform:scaleX(-1)}
+.hhead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+</style>
+<section class="sec" id="histoire"><div class="wrap">
+  <div class="hhead"><div><p class="kick rv" data-i="k1">Notre histoire</p><h2 class="h rv" data-i="t1">25 ans à faire briller <em>les foyers marocains.</em></h2></div>
+  <div class="tlnav rv"><button id="tlp" aria-label="Précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button id="tln" aria-label="Suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
+  <div class="tl" id="tl">
+    <article class="ev rv" style="--i:0"><figure><img src="media/h2001.jpg" alt="Étagère de produits d’entretien" loading="lazy"></figure><span class="yr">2001</span><h3 data-i="e1t">Naissance au Maroc</h3><p data-i="e1d">Avec Lesieur Cristal, MAXIS démarre avec un produit essentiel de la maison : l’eau de javel.</p></article>
+    <article class="ev rv" style="--i:1"><figure><img src="media/h2002.jpg" alt="Flacons Maxis Maison" loading="lazy"></figure><span class="yr">2002</span><h3 data-i="e2t">Lancement de Maxis Maison</h3><p data-i="e2d">La gamme s’élargit à des solutions pour toute la maison et toutes les surfaces.</p></article>
+    <article class="ev rv" style="--i:2"><figure><img src="media/h2008.jpg" alt="Siège Mutandis" loading="lazy"></figure><span class="yr">2008</span><h3 data-i="e3t">Le groupe Mutandis</h3><p data-i="e3d">Via Distra, MAXIS rejoint Mutandis : une nouvelle étape fondée sur l’investissement et le développement.</p></article>
+    <article class="ev rv" style="--i:3"><figure><img src="media/h2010.jpg" alt="Ligne de production Maxis" loading="lazy"></figure><span class="yr">2010 — 2011</span><h3 data-i="e4t">Cap industriel</h3><p data-i="e4d">Une unité de production dédiée aux produits liquides renforce la qualité et la capacité.</p></article>
+    <article class="ev rv" style="--i:4"><figure><img src="media/htoday.jpg" alt="Bidon Maxis Javel" loading="lazy"></figure><span class="yr" data-i="e5y">Aujourd’hui</span><h3 data-i="e5t">Une gamme complète</h3><p data-i="e5d">Eau de javel, détergents ménagers, liquide vaisselle et produits d’entretien du quotidien.</p></article>
+    <article class="ev rv" style="--i:5"><figure><img src="media/r-c6.jpg" alt="Robot piloté depuis un téléphone" loading="lazy" style="object-position:40% 50%"></figure><span class="yr" data-i="e6y">Demain</span><h3 data-i="e6t">Le virage robotique</h3><p data-i="e6d">La concurrence s’intensifie, les besoins évoluent, la technologie ouvre de nouvelles voies : MAXIS entre dans la robotique intelligente.</p></article>
+  </div>
+</div></section>
+
+<!-- VILLES -->
+<style>
+.cities{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center;margin-top:28px}
+.map{position:relative;aspect-ratio:1/1.05;border-radius:28px;background:radial-gradient(ellipse at 70% 30%,rgba(17,163,182,.22),transparent 60%),var(--navy);overflow:hidden}
+.map svg{width:100%;height:100%;direction:ltr}
+.pin{cursor:pointer}
+.pin circle.c{fill:#7fd8e3}
+.pin circle.r{fill:none;stroke:#7fd8e3;stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center}
+.pin.on circle.r,.pin:hover circle.r{opacity:.9;animation:ring 1.6s var(--ease) infinite}
+@keyframes ring{from{transform:scale(.6);opacity:.9}to{transform:scale(2.4);opacity:0}}
+.pin text{fill:#fff;font:500 15px Inter,sans-serif}
+.clist{list-style:none;margin-top:20px}
+.clist li{border-top:1px solid var(--line)}
+.clist li:last-child{border-bottom:1px solid var(--line)}
+.clist button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 4px;text-align:start;min-height:44px}
+.clist strong{font-family:var(--serif);font-weight:400;font-size:clamp(1.6rem,2.6vw,2.2rem)}
+.clist span{color:var(--mute);font-size:.88rem}
+.clist button[aria-pressed=true] strong{color:var(--aqua)}
+@media(max-width:820px){.cities{grid-template-columns:1fr}.map{max-width:460px;width:100%;margin:0 auto}}
+</style>
+<section class="sec" id="villes"><div class="wrap">
+  <p class="kick rv" data-i="k5">Présence</p>
+  <h2 class="h rv" data-i="t5">Quatre grandes villes <em>pour commencer.</em></h2>
+  <div class="cities">
+    <div class="map rv"><svg viewBox="0 0 400 420" aria-label="Carte du Maroc">
+      <path d="M268 18 C255 22 246 30 236 46 C226 64 214 82 196 104 C178 126 162 140 146 160 C126 186 112 214 96 244 C80 274 64 304 50 336 C38 362 28 384 18 412" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M268 18 C290 22 316 26 340 34 C360 40 378 44 396 46" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1.5" stroke-dasharray="4 6"/>
+      <g fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.2"><path d="M60 140q8-6 16 0t16 0"/><path d="M40 190q8-6 16 0t16 0"/><path d="M22 250q8-6 16 0t16 0"/><path d="M300 60q8-6 16 0t16 0"/></g>
+      <text x="40" y="110" fill="rgba(255,255,255,.45)" font-size="12" font-family="Inter" transform="rotate(-50 40 110)" data-i="ocean">Océan Atlantique</text>
+      <text x="300" y="26" fill="rgba(255,255,255,.45)" font-size="11" font-family="Inter" data-i="med">Méditerranée</text>
+      <g class="pin" data-c="0" transform="translate(262 40)"><circle class="r" r="9"/><circle class="c" r="7"/><text x="14" y="5">Tanger</text></g>
+      <g class="pin" data-c="1" transform="translate(196 128)"><circle class="r" r="9"/><circle class="c" r="7"/><text x="14" y="5">Rabat</text></g>
+      <g class="pin" data-c="2" transform="translate(162 164)"><circle class="r" r="9"/><circle class="c" r="7"/><text x="14" y="18">Casablanca</text></g>
+      <g class="pin" data-c="3" transform="translate(196 274)"><circle class="r" r="9"/><circle class="c" r="7"/><text x="14" y="5">Marrakech</text></g>
+    </svg></div>
+    <div>
+      <p class="lead rv" data-i="l5" style="margin-top:0">Entreprises et particuliers des quatre grandes villes du Royaume : démonstrations sur site, installation et service après-vente au plus près de vous.</p>
+      <ul class="clist rv" id="clist"></ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- VISION -->
+<style>
+.vg{margin-top:clamp(32px,5vh,52px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,70px);align-items:start;background:var(--white);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,4vw,48px)}
+.ring{position:relative;aspect-ratio:1;max-width:340px;width:100%}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .in{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring b{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(4rem,9vw,6.2rem);line-height:1;color:var(--ink)}
+.ring span{font-size:.95rem;color:var(--mute);max-width:18ch;margin:6px auto 0}
+.obj{list-style:none;counter-reset:o}
+.obj li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.obj li:first-child{border-top:0;padding-top:0}
+.obj li::before{counter-increment:o;content:counter(o);width:34px;height:34px;border-radius:50%;background:var(--aqua-l);color:#0b7685;display:grid;place-items:center;font-weight:600;font-size:.9rem}
+.obj strong{font-family:var(--serif);font-weight:400;font-size:1.5rem;line-height:1.15;display:block}
+.obj p{color:var(--mute);font-size:.95rem;margin-top:3px}
+.kpi{margin-top:16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi div{border:1px solid var(--line);border-radius:18px;padding:16px;background:var(--white)}
+.kpi b{display:block;font-weight:600}
+.kpi span{font-size:.86rem;color:var(--mute)}
+@media(max-width:860px){.vg{grid-template-columns:1fr}.ring{margin:0 auto;max-width:260px}.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="sec" id="vision"><div class="wrap">
+  <p class="kick rv" data-i="k6">Horizon 2030</p>
+  <h2 class="h rv" data-i="t6">Une marque marocaine <em>reconnue</em> dans le nettoyage intelligent.</h2>
+  <div class="vg">
+    <div class="ring rv"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(14,23,48,.08)" stroke-width="6"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="#11a3b6" stroke-width="6" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition:stroke-dashoffset 2s var(--ease)"/></svg><div class="in"><b id="ringn">0%</b><span data-i="r1">de clients satisfaits visés d’ici 2030</span></div></div>
+    <ol class="obj">
+      <li class="rv" style="--i:0"><div><strong data-i="o1t">Développer une clientèle B2B & B2C</strong><p data-i="o1d">Entreprises et particuliers, dans les 4 grandes villes marocaines.</p></div></li>
+      <li class="rv" style="--i:1"><div><strong data-i="o2t">Renforcer la notoriété</strong><p data-i="o2d">MAXIS, marque marocaine spécialisée dans la robotique intelligente de nettoyage.</p></div></li>
+      <li class="rv" style="--i:2"><div><strong data-i="o3t">Trois familles de produits</strong><p data-i="o3d">Robots professionnels, robots aspirateurs domestiques et équipements intelligents.</p></div></li>
+      <li class="rv" style="--i:3"><div><strong data-i="o4t">Satisfaction & fidélisation</strong><p data-i="o4d">Un service après-vente fiable, et 90 % de clients satisfaits d’ici 2030.</p></div></li>
+      <li class="rv" style="--i:4"><div><strong data-i="o5t">Concevoir & assembler au Maroc</strong><p data-i="o5d">Conception, développement, assemblage, avec des partenaires internationaux.</p></div></li>
+    </ol>
+  </div>
+  <div class="kpi">
+    <div class="rv" style="--i:0"><b data-i="q1t">Ventes</b><span data-i="q1d">Croissance par segment</span></div>
+    <div class="rv" style="--i:1"><b data-i="q2t">Notoriété</b><span data-i="q2d">Une marque qu’on reconnaît</span></div>
+    <div class="rv" style="--i:2"><b data-i="q3t">Satisfaction client</b><span data-i="q3d">Mesurée après chaque intervention</span></div>
+    <div class="rv" style="--i:3"><b data-i="q4t">Développement industriel</b><span data-i="q4d">Compétences locales</span></div>
+  </div>
+</div></section>
+
+<!-- APP -->
+<style>
+.appb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:center}
+.appimg{border-radius:28px;overflow:hidden;aspect-ratio:4/3.4;position:relative}
+.appimg img{width:100%;height:100%;object-fit:cover;object-position:78% 50%}
+.appvis{position:relative;border-radius:28px;overflow:hidden;padding:clamp(30px,5vw,56px) 20px;display:grid;place-items:center}
+.appbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(2px) brightness(.85)}
+.appvis::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,17,34,.1),rgba(11,17,34,.45))}
+.phone{position:relative;z-index:1;width:min(250px,56%);aspect-ratio:780/1688;border-radius:36px;border:8px solid #0e1730;background:#0e1730;overflow:hidden;box-shadow:0 30px 70px rgba(11,17,34,.55);transform:rotate(-4deg);transition:transform .8s var(--ease)}
+.appvis:hover .phone{transform:rotate(0) translateY(-6px)}
+.phone img{width:100%;height:100%;object-fit:cover;display:block}
+.apl{list-style:none;margin-top:22px;display:grid;gap:12px}
+.apl li{display:flex;gap:12px;align-items:flex-start}
+.apl svg{width:22px;height:22px;flex:none;color:var(--aqua);margin-top:1px}
+@media(max-width:860px){.appb{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="app"><div class="wrap appb">
+  <div>
+    <p class="kick rv" data-i="k7">Application MAXIS</p>
+    <h2 class="h rv" data-i="t7">Votre robot, <em>dans votre poche.</em></h2>
+    <p class="lead rv" data-i="l7">Lancez un nettoyage, choisissez les pièces, programmez la semaine et suivez l’entretien. Les professionnels pilotent toute leur flotte depuis le même écran.</p>
+    <ul class="apl rv">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i="a1">Carte de la maison et nettoyage pièce par pièce</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i="a2">Programmes hebdomadaires et mode silencieux</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i="a3">Suivi des brosses, du filtre et rendez-vous SAV</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i="a4">Espace Pro : flotte, sites et rapports de couverture</span></li>
+    </ul>
+    <div class="hcta rv"><a class="btn dark" id="appLink" href="#app" target="_blank" rel="noopener"><span data-i="a5">Ouvrir l’application</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </div>
+  <div class="appvis rv"><img class="appbg" src="media/r-c8.jpg" alt="" loading="lazy"><div class="phone"><img src="media/app-screen.webp" alt="Écran de l’application MAXIS : robot R1 en cours de nettoyage" loading="lazy"></div></div>
+</div></section>
+
+<!-- DEMO -->
+<style>
+.demo{margin-top:clamp(90px,13vh,140px);padding:clamp(70px,10vh,110px) 0;background:var(--navy);color:#f6f1e8;border-radius:36px 36px 0 0}
+.demo .lead{color:rgba(246,241,232,.7)}.demo .h em,.demo .kick{color:#7fd8e3}
+.dg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,70px)}
+form,.ok{background:var(--white);color:var(--ink);border-radius:28px;padding:clamp(20px,3vw,32px)}
+label{display:block;font-size:.84rem;color:var(--mute);margin:0 0 6px}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:16px;margin-bottom:14px;min-height:48px;transition:border-color .25s}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230e1730' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+[dir=rtl] select{background-position:left 14px center}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--aqua)}
+textarea{resize:vertical;min-height:96px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
+fieldset{border:0;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+legend{font-size:.84rem;color:var(--mute);margin-bottom:8px;float:left;width:100%}
+[dir=rtl] legend{float:right}
+.chip{position:relative;margin:0;cursor:pointer}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);font-size:.9rem;color:var(--mute);transition:all .25s}
+.chip input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip input:focus-visible+span{outline:2px solid var(--aqua);outline-offset:3px}
+.err{display:none;color:#c0392b;font-size:.8rem;margin:-8px 0 12px}
+.chk :invalid{border-color:#e07a6e}.chk :invalid+.err{display:block}
+.send{width:100%;justify-content:center;padding:14px;border-radius:14px;position:relative}
+.send.busy span{opacity:0}
+.send.busy::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.ok{text-align:center;padding:44px 20px}
+.ok .tk{width:60px;height:60px;border-radius:50%;background:var(--aqua);color:#fff;display:inline-grid;place-items:center}
+.ok .tk svg{width:28px;height:28px}
+.ok h3{font-family:var(--serif);font-weight:400;font-size:2.2rem;margin:14px 0 6px}
+.ok p{color:var(--mute)}
+.fnote{font-size:.8rem;color:var(--mute);margin-top:12px}
+.why{list-style:none;margin-top:26px;display:grid;gap:14px}
+.why li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.why i{width:40px;height:40px;border-radius:50%;background:rgba(127,216,227,.14);color:#7fd8e3;display:grid;place-items:center;font-style:normal;font-weight:600}
+.why b{display:block;font-weight:500}.why span{color:rgba(246,241,232,.65);font-size:.92rem}
+@media(max-width:860px){.dg{grid-template-columns:1fr}}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+</style>
+<section class="demo" id="demo"><div class="wrap dg">
+  <div>
+    <p class="kick rv" data-i="k8">Démonstration sur site</p>
+    <h2 class="h rv" data-i="t8">Voyez-le nettoyer <em>chez vous.</em></h2>
+    <p class="lead rv" data-i="l8">Dites-nous où le robot travaillera. Notre équipe vous rappelle sous 24 h pour organiser une démonstration.</p>
+    <ul class="why rv">
+      <li><i>1</i><div><b data-i="w1t">Visite du site</b><span data-i="w1d">Surfaces, passages et horaires, pour choisir le bon robot.</span></div></li>
+      <li><i>2</i><div><b data-i="w2t">Démonstration</b><span data-i="w2d">Le robot nettoie devant vous, sur vos propres sols.</span></div></li>
+      <li><i>3</i><div><b data-i="w3t">Installation & service</b><span data-i="w3d">Mise en route, formation et SAV assurés par MAXIS.</span></div></li>
+    </ul>
+  </div>
+  <div class="rv">
+    <div id="formw"><form id="f" novalidate>
+      <fieldset><legend data-i="fp">Vous êtes</legend>
+        <label class="chip"><input type="radio" name="who" id="w-p" value="particulier" checked><span data-i="fp1">Particulier</span></label>
+        <label class="chip"><input type="radio" name="who" id="w-e" value="entreprise"><span data-i="fp2">Entreprise</span></label>
+      </fieldset>
+      <div class="two">
+        <div><label for="n" data-i="fn">Nom complet</label><input id="n" required autocomplete="name"><small class="err" data-i="en">Merci d’indiquer votre nom.</small></div>
+        <div><label for="ph" data-i="ft">Téléphone</label><input id="ph" type="tel" required autocomplete="tel" pattern="[0-9+ ]{9,}" placeholder="+212 6…"><small class="err" data-i="et">Numéro de téléphone valide requis.</small></div>
+      </div>
+      <div class="two">
+        <div><label for="city" data-i="fc">Ville</label><select id="city"><option>Casablanca</option><option>Rabat</option><option>Tanger</option><option>Marrakech</option><option value="autre" data-i="fo">Autre ville</option></select></div>
+        <div><label for="prod" data-i="fr">Robot</label><select id="prod"><option value="0" data-i="p0t">Robots professionnels</option><option value="1" data-i="p1t">Robots aspirateurs</option><option value="2" data-i="p2t">Équipements intelligents</option></select></div>
+      </div>
+      <label for="m" data-i="fm">Votre besoin</label><textarea id="m" rows="3" data-ph="fmp" placeholder="Surface, type de sol, horaires…"></textarea>
+      <button class="btn dark send" type="submit"><span data-i="fs">Demander ma démo</span></button>
+      <p class="fnote" data-i="fnote">Réponse sous 24 h, du lundi au samedi.</p>
+    </form></div>
+    <div class="ok" id="ok" hidden><span class="tk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h3 data-i="okt">Merci !</h3><p data-i="okd">Votre demande est enregistrée. Un conseiller MAXIS vous rappelle sous 24 h.</p><button class="btn" id="again" style="margin-top:18px" data-i="oka">Nouvelle demande</button></div>
+  </div>
+</div></section>
+
+<style>
+.mcta{display:none}
+@media(max-width:760px){.mcta{display:flex;position:fixed;z-index:15;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));justify-content:center;padding:15px;border-radius:16px;box-shadow:0 14px 40px rgba(11,17,34,.35);transform:translateY(140%);transition:transform .5s var(--ease)}.mcta.on{transform:none}}
+</style>
+<a class="btn dark mcta" id="mcta" href="#demo" data-i="cta">Réserver une démo</a>
+<script>{const m=document.getElementById('mcta'),st=document.getElementById('top'),dm=document.getElementById('demo');let past=false,inDemo=false;const upd=()=>m.classList.toggle('on',past&&!inDemo);
+new IntersectionObserver(e=>{past=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;upd()}).observe(st);new IntersectionObserver(e=>{inDemo=e[0].isIntersecting;upd()},{threshold:.05}).observe(dm);}</script>
+
+<!-- FOOTER -->
+<style>
+footer{background:var(--navy);color:rgba(246,241,232,.6);padding:20px 0 calc(28px + env(safe-area-inset-bottom,0px));font-size:.9rem}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px 24px;border-top:1px solid rgba(255,255,255,.1);padding-top:48px}
+.fb img{height:110px;width:auto}
+.fb p{margin-top:12px;max-width:34ch}
+.fn{display:flex;flex-direction:column;gap:10px}
+.fn p{color:#fff;font-weight:500;margin-bottom:4px}
+.fn a,.fn button{color:rgba(246,241,232,.6);text-decoration:none;text-align:start;transition:color .25s}.fn a:hover,.fn button:hover{color:#fff}
+.fbt{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);gap:16px;flex-wrap:wrap}
+.fbt .ar{font-family:Amiri,serif;font-size:1.2rem;color:#fff}
+@media(max-width:760px){.fg{grid-template-columns:1fr 1fr}.fb{grid-column:1/-1}}
+</style>
+<footer><div class="wrap fg">
+  <div class="fb"><img src="media/logo-full.png" alt="MAXIS Smart Clean, Autonomous Robotics"><p data-i="fb">Marque marocaine de robots de nettoyage intelligents, pour la maison et les professionnels.</p></div>
+  <nav class="fn" aria-label="Footer"><p data-i="fn1">Découvrir</p><a href="#histoire" data-i="n1">Histoire</a><a href="#robots" data-i="n2">Robots</a><a href="#marches" data-i="n3">Marchés</a><a href="#vision" data-i="n5">Vision 2030</a></nav>
+  <nav class="fn" aria-label="Contact"><p data-i="fn2">Contact</p><a href="#demo" data-i="cta">Réserver une démo</a><button data-reel data-i="b2">Voir le film</button><a href="#app" data-i="n6">Application</a></nav>
+  <div class="fbt"><span>© <span id="yr">2026</span> MAXIS Smart Clean</span><span class="ar" lang="ar" dir="rtl">النظافة… أسلوب حياة</span><a href="#top" style="color:inherit;text-decoration:none" data-i="top">Haut de page ↑</a></div>
+</div></footer>
+
+<!-- DIALOGS -->
+<style>
+dialog{margin:auto;width:min(720px,calc(100% - 28px));max-height:calc(100% - 28px);overflow:auto;background:var(--white);color:var(--ink);border:0;border-radius:28px;padding:clamp(20px,4vw,34px);box-shadow:0 40px 120px rgba(11,17,34,.4)}
+dialog[open]{animation:pop .5s var(--ease)}
+dialog::backdrop{background:rgba(11,17,34,.55);backdrop-filter:blur(10px)}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.97)}}
+.x{position:absolute;top:12px;inset-inline-end:12px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--bg)}
+.x svg{width:18px;height:18px}
+dialog h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,4.4vw,2.6rem);line-height:1.05;margin:0 48px 10px 0}
+[dir=rtl] dialog h2{margin:0 0 10px 48px}
+dialog .pl{color:var(--mute);margin-bottom:18px}
+.pimg{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;margin-bottom:20px}
+.spec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 22px;margin:0 0 22px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:.92rem}
+.spec dt{color:var(--mute)}
+.reelv{width:100%;aspect-ratio:16/9;border-radius:16px;background:#000;display:block}
+</style>
+<dialog id="pd"><button class="x" data-close aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <img class="pimg" id="pdi" alt=""><h2 id="pdt"></h2><p class="pl" id="pdd"></p><dl class="spec" id="pds"></dl>
+  <a class="btn dark" href="#demo" id="pdc"><span data-i="cta">Réserver une démo</span></a>
+</dialog>
+<dialog id="reel"><button class="x" data-close aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <h2 data-i="rt">MAXIS en mouvement.</h2><p class="pl" data-i="rd">What’s next? Starts now.</p>
+  <video class="reelv" id="rv" controls playsinline preload="none" poster="media/hero-poster.jpg"></video>
+</dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const body=document.body;
+setTimeout(()=>body.classList.add('go'),rm?0:1500);
+
+/* ---------- i18n ---------- */
+const T={
+ar:{n1:"تاريخنا",n2:"الروبوتات",n3:"الأسواق",n4:"التكنولوجيا",n5:"رؤية 2030",n6:"التطبيق",cta:"احجز عرضاً تجريبياً",
+h1:'<span class="ln"><span style="--i:0">النظافة</span></span><span class="ln"><span style="--i:1"><em>أصبحت</em></span></span><span class="ln"><span style="--i:2">ذكية</span></span>',
+hsub:"علامة مغربية منذ 2001، تصمّم MAXIS روبوتات تنظيف ذاتية للمنازل والفنادق والمراكز التجارية والشركات.",b1:"اكتشف الروبوتات",b2:"شاهد الفيلم",scroll:"مرّر للأسفل",
+s1:"علامة مغربية منذ",s2:"عائلات من الروبوتات",s3:"مدن كبرى مغطّاة",s4:"هدف رضا الزبناء بحلول 2030",
+k1:"قصتنا",t1:"25 سنة في خدمة <em>نظافة البيوت المغربية.</em>",
+e1t:"البداية في المغرب",e1d:"مع شركة لوسيور كريستال، انطلقت MAXIS بمنتج أساسي في كل بيت: ماء جافيل.",
+e2t:"إطلاق Maxis Maison",e2d:"توسعت التشكيلة لتشمل حلولاً لتنظيف المنزل وكل الأسطح.",
+e3t:"مجموعة Mutandis",e3d:"عبر شركة Distra، انضمت MAXIS إلى Mutandis: مرحلة جديدة مبنية على الاستثمار والتطوير.",
+e4t:"التطور الصناعي",e4d:"وحدة إنتاج مخصصة للمنتجات السائلة تعزز الجودة والطاقة الإنتاجية.",
+e5y:"اليوم",e5t:"تشكيلة متكاملة",e5d:"ماء جافيل، منظفات المنزل، سائل غسل الأواني ومنتجات النظافة اليومية.",
+e6y:"غداً",e6t:"التحول نحو الروبوتات",e6d:"المنافسة اشتدت، حاجيات الزبناء تبدلت، والتكنولوجيا فتحت فرصاً جديدة: MAXIS تدخل عالم الروبوتات الذكية.",
+k2:"التشكيلة",t2:"ثلاث عائلات من الروبوتات، <em>لسوقين.</em>",l2:"آلات احترافية للفضاءات الكبرى، روبوتات منزلية للبيت، وذكاء مدمج يربط بينها.",
+p0t:"روبوتات احترافية",p0s:"آلات غسل وكنس ذاتية للمراكز التجارية والفنادق والمواقع الكبرى.",p1t:"روبوتات مكانس",p1s:"شفط وغسل تلقائي للمنزل.",p2t:"معدات ذكية",p2s:"ليدار، كاميرات وذكاء اصطناعي مدمج.",
+k3:"التقسيم والاستهداف",t3:"سوقان <em>متكاملان.</em>",m0:"B2B · المهنيون",m1:"B2C · الأفراد",
+k4:"التكنولوجيا",t4:"مصمَّم ومُجمَّع <em>في المغرب.</em>",l4:"طموح صناعي مغربي: من التصميم إلى التجميع، مع شركاء دوليين للمكونات التكنولوجية.",
+f1t:"التصميم",f1d:"الشكل والمستشعرات وسهولة الصيانة، مصممة معاً لتناسب الأرضيات والاستعمالات المغربية.",
+f2t:"تطوير الذكاء الاصطناعي",f2d:"رسم الخرائط وتحديد الموقع وتخطيط المسارات للعمل وسط الناس.",
+f3t:"التجميع في المغرب",f3d:"تجميع ومراقبة الجودة محلياً، مع تطوير تدريجي للكفاءات المحلية.",
+f4t:"شراكات دولية",f4d:"أفضل المكونات التكنولوجية داخل منتج مغربي.",
+x1t:"ملاحة ذكية",x1d:"الليدار والكاميرات ترصد الأشخاص والعوائق لمسار آمن في الوقت الحقيقي.",x2t:"تنظيف تلقائي",x2d:"شفط، غسل، ثم العودة إلى القاعدة: الروبوت يدير مهمته من البداية إلى النهاية.",x3t:"تحكم عبر التطبيق",x3d:"برامج وخرائط وتقارير وتنبيهات من تطبيق MAXIS.",
+k5:"حضورنا",t5:"أربع مدن كبرى <em>كبداية.</em>",l5:"للشركات والأفراد في أكبر أربع مدن بالمملكة: عروض ميدانية، تركيب وخدمة ما بعد البيع بالقرب منكم.",ocean:"المحيط الأطلسي",med:"البحر المتوسط",
+k6:"أفق 2030",t6:"علامة مغربية <em>معروفة</em> في التنظيف الذكي.",r1:"نسبة رضا الزبناء المستهدفة بحلول 2030",
+o1t:"تطوير قاعدة زبناء B2B و B2C",o1d:"الشركات والأفراد في أربع مدن مغربية كبرى.",o2t:"تعزيز الشهرة",o2d:"MAXIS، علامة مغربية متخصصة في الروبوتات الذكية للتنظيف.",o3t:"ثلاث عائلات من المنتجات",o3d:"روبوتات احترافية، روبوتات مكانس منزلية ومعدات ذكية.",o4t:"الرضا والوفاء",o4d:"خدمة ما بعد البيع موثوقة، و90٪ من الزبناء راضون بحلول 2030.",o5t:"التصميم والتجميع في المغرب",o5d:"تصميم، تطوير، تجميع، مع شركاء دوليين.",
+q1t:"المبيعات",q1d:"نمو حسب كل شريحة",q2t:"الشهرة",q2d:"علامة يعرفها الجميع",q3t:"رضا الزبناء",q3d:"يُقاس بعد كل تدخل",q4t:"التطور الصناعي",q4d:"كفاءات محلية",
+k7:"تطبيق MAXIS",t7:"روبوتك <em>في جيبك.</em>",l7:"ابدأ التنظيف، اختر الغرف، برمج الأسبوع وتابع الصيانة. والمهنيون يسيّرون أسطولهم كاملاً من نفس الشاشة.",
+a1:"خريطة المنزل والتنظيف غرفة بغرفة",a2:"برامج أسبوعية ووضع صامت",a3:"تتبع الفرش والفلتر ومواعيد خدمة ما بعد البيع",a4:"فضاء المهنيين: الأسطول، المواقع وتقارير التغطية",a5:"افتح التطبيق",ph1:"● تنظيف الصالون",ph2:"إيقاف مؤقت",rm1:"الصالون",rm2:"المطبخ",rm3:"غرفة النوم",rm4:"المدخل",
+k8:"عرض في عين المكان",t8:"شوفه كينظّف <em>عندك.</em>",l8:"قل لنا أين سيعمل الروبوت. فريقنا يتصل بك خلال 24 ساعة لتنظيم عرض تجريبي.",
+w1t:"زيارة الموقع",w1d:"الأسطح والممرات والأوقات، لاختيار الروبوت المناسب.",w2t:"العرض التجريبي",w2d:"الروبوت ينظف أمامك، على أرضيتك.",w3t:"التركيب والخدمة",w3d:"التشغيل والتكوين وخدمة ما بعد البيع من MAXIS.",
+fp:"أنت",fp1:"فرد",fp2:"شركة",fn:"الاسم الكامل",ft:"الهاتف",fc:"المدينة",fo:"مدينة أخرى",fr:"الروبوت",fm:"حاجتك",fmp:"المساحة، نوع الأرضية، الأوقات…",fs:"اطلب العرض",fnote:"الرد خلال 24 ساعة، من الاثنين إلى السبت.",en:"المرجو إدخال الاسم.",et:"رقم هاتف صحيح مطلوب.",
+okt:"شكراً!",okd:"تم تسجيل طلبك. مستشار من MAXIS سيتصل بك خلال 24 ساعة.",oka:"طلب جديد",
+fb:"علامة مغربية للروبوتات الذكية للتنظيف، للمنازل والمهنيين.",fn1:"اكتشف",fn2:"اتصل بنا",top:"العودة للأعلى ↑",rt:"MAXIS في حركة.",rd:"What’s next? Starts now."},
+en:{n1:"Story",n2:"Robots",n3:"Markets",n4:"Technology",n5:"Vision 2030",n6:"App",cta:"Book a demo",
+h1:'<span class="ln"><span style="--i:0">Cleaning</span></span><span class="ln"><span style="--i:1"><em>gets</em></span></span><span class="ln"><span style="--i:2">intelligent</span></span>',
+hsub:"A Moroccan brand since 2001, MAXIS designs autonomous cleaning robots for homes, hotels, shopping centres and businesses.",b1:"Explore the robots",b2:"Watch the film",scroll:"Scroll",
+s1:"A Moroccan brand since",s2:"Robot families",s3:"Major cities covered",s4:"Customer satisfaction goal by 2030",
+k1:"Our story",t1:"25 years keeping <em>Moroccan homes</em> spotless.",
+e1t:"Born in Morocco",e1d:"With Lesieur Cristal, MAXIS starts with a household essential: bleach.",
+e2t:"Maxis Maison launches",e2d:"The range grows into solutions for the whole home and every surface.",
+e3t:"Joining Mutandis",e3d:"Through Distra, MAXIS joins the Mutandis group: a new chapter built on investment and growth.",
+e4t:"Industrial step-up",e4d:"A production unit for liquid products raises quality and capacity.",
+e5y:"Today",e5t:"A complete range",e5d:"Bleach, household detergents, dish liquid and everyday cleaning products.",
+e6y:"Tomorrow",e6t:"The robotics turn",e6d:"Competition is tougher, needs have changed and technology opens new doors: MAXIS moves into intelligent robotics.",
+k2:"The range",t2:"Three robot families, <em>two markets.</em>",l2:"Professional machines for large spaces, home robots for the house, and the onboard intelligence that connects them.",
+p0t:"Professional robots",p0s:"Autonomous scrubbers and sweepers for malls, hotels and large sites.",p1t:"Robot vacuums",p1s:"Automatic vacuuming and mopping for the home.",p2t:"Smart equipment",p2s:"Lidar, cameras and onboard AI.",
+k3:"Segmentation & targeting",t3:"Two <em>complementary</em> markets.",m0:"B2B · Professionals",m1:"B2C · Households",
+k4:"Technology",t4:"Designed and assembled <em>in Morocco.</em>",l4:"A Moroccan industrial ambition: from design to assembly, with international partners for technology components.",
+f1t:"Design",f1d:"Shape, sensors and service access designed together, for Moroccan floors and habits.",
+f2t:"AI development",f2d:"Mapping, localisation and path planning to work safely among the public.",
+f3t:"Assembly in Morocco",f3d:"Local assembly and quality control, building local skills step by step.",
+f4t:"International partners",f4d:"Best-in-class technology components inside a Moroccan product.",
+x1t:"Smart navigation",x1d:"Lidar and cameras spot people and obstacles for a safe path in real time.",x2t:"Automatic cleaning",x2d:"Vacuum, mop, return to base: the robot runs its mission end to end.",x3t:"App control",x3d:"Schedules, maps, reports and alerts from the MAXIS app.",
+k5:"Coverage",t5:"Four major cities <em>to start.</em>",l5:"Businesses and households in the Kingdom's four largest cities: on-site demos, installation and after-sales service close to you.",ocean:"Atlantic Ocean",med:"Mediterranean",
+k6:"Horizon 2030",t6:"A <em>recognised</em> Moroccan brand in smart cleaning.",r1:"target share of satisfied customers by 2030",
+o1t:"Grow a B2B & B2C customer base",o1d:"Businesses and households in Morocco's four major cities.",o2t:"Build brand awareness",o2d:"MAXIS, a Moroccan brand specialised in intelligent cleaning robotics.",o3t:"Three product families",o3d:"Professional robots, home robot vacuums and smart equipment.",o4t:"Satisfaction & loyalty",o4d:"Reliable after-sales service, and 90% satisfied customers by 2030.",o5t:"Design & assemble in Morocco",o5d:"Design, development, assembly, with international partners.",
+q1t:"Sales",q1d:"Growth by segment",q2t:"Awareness",q2d:"A brand people recognise",q3t:"Customer satisfaction",q3d:"Measured after every visit",q4t:"Industrial development",q4d:"Local skills",
+k7:"MAXIS app",t7:"Your robot, <em>in your pocket.</em>",l7:"Start a clean, pick the rooms, plan the week and track maintenance. Businesses run their whole fleet from the same screen.",
+a1:"Home map and room-by-room cleaning",a2:"Weekly schedules and quiet mode",a3:"Brush and filter tracking, service bookings",a4:"Pro space: fleet, sites and coverage reports",a5:"Open the app",ph1:"● Cleaning the living room",ph2:"Pause",rm1:"Living room",rm2:"Kitchen",rm3:"Bedroom",rm4:"Hallway",
+k8:"On-site demo",t8:"See it clean <em>your floors.</em>",l8:"Tell us where the robot will work. Our team calls you back within 24 hours to arrange a demo.",
+w1t:"Site visit",w1d:"Surfaces, traffic and hours, to pick the right robot.",w2t:"Live demo",w2d:"The robot cleans in front of you, on your own floors.",w3t:"Installation & service",w3d:"Setup, training and after-sales by MAXIS.",
+fp:"You are",fp1:"Household",fp2:"Business",fn:"Full name",ft:"Phone",fc:"City",fo:"Other city",fr:"Robot",fm:"What you need",fmp:"Area, floor type, hours…",fs:"Request my demo",fnote:"Reply within 24 hours, Monday to Saturday.",en:"Please enter your name.",et:"A valid phone number is required.",
+okt:"Thank you!",okd:"Your request is recorded. A MAXIS advisor will call you within 24 hours.",oka:"New request",
+fb:"Moroccan brand of intelligent cleaning robots, for homes and professionals.",fn1:"Explore",fn2:"Contact",top:"Back to top ↑",rt:"MAXIS in motion.",rd:"What’s next? Starts now."}};
+Object.assign(T.ar,{fx:"كل يوم",ftT:"هو يتكلّف بالأرضية. <em>وأنت بالباقي.</em>",g1t:"شفط قوي",g1d:"الفتات والغبار والشعر، في مرور واحد.",g2t:"غسل الأرضيات",g2d:"الزليج والرخام نظيفان بدون آثار.",g3t:"تحت الأثاث",g3d:"تصميم منخفض يمر تحت الأسرّة والكنبات.",g4t:"الزرابي",g4d:"يتعرّف على الزرابي ويعدّل قوته.",g5t:"العودة إلى القاعدة",g5d:"يشحن نفسه ويكمل من حيث توقف.",g6t:"تحكّم من هاتفك",g6d:"ابدأ، برمج وتابع التنظيف عن بعد.",ill:"صور توضيحية."});
+Object.assign(T.en,{fx:"Every day",ftT:"It takes care of the floors. <em>You, the rest.</em>",g1t:"Powerful suction",g1d:"Crumbs, dust and hair picked up in one pass.",g2t:"Floor mopping",g2d:"Tiles and marble washed, streak-free.",g3t:"Under furniture",g3d:"A low profile that slips under beds and sofas.",g4t:"Rugs",g4d:"It recognises rugs and adjusts its power.",g5t:"Auto-docking",g5d:"It recharges itself and resumes where it stopped.",g6t:"Controlled from your phone",g6d:"Start, schedule and follow cleaning remotely.",ill:"Illustrative visuals."});
+const ST={ar:{h1x:"النظافة <em>أصبحت</em> ذكية",sp2t:"يرسم خريطة <em>كل غرفة</em>",sp2d:"الليدار والذكاء الاصطناعي يرسمان مخطط المنزل من أول مرور، ثم يحدد الروبوت طريقه.",sp3t:"تحت الأثاث. <em>فوق الزرابي.</em>",sp3d:"تصميم منخفض يمر تحت الكنبة والطاولة، وقوة تتأقلم مع كل سطح.",sp4t:"يشفط. يغسل. <em>يلمّع.</em>",sp4d:"الغبار والفتات والآثار تختفي في برنامج واحد.",sp5t:"ثم يعود <em>ليشحن.</em>",sp5d:"انتهت المهمة. وأنت لم تفعل شيئاً.",sp5c:"اختر روبوتك",hs0:"على القاعدة",hcl:"نظيفة",hbt:"البطارية",chT:"اختر <em>MAXIS</em> ديالك",chS:"اضغط على روبوت لاكتشافه.",chD:"اسحب للتدوير 360°",chN:"نماذج ثلاثية الأبعاد للتوضيح، أسماء مؤقتة."},
+en:{h1x:"Cleaning <em>gets</em> intelligent",sp2t:"It maps <em>every room</em>",sp2d:"Lidar and AI draw the floor plan on the first pass, then the robot plans its route.",sp3t:"Under furniture. <em>Over rugs.</em>",sp3d:"A low profile that slips under the sofa and table, with power that adapts to every surface.",sp4t:"Vacuum. Mop. <em>Shine.</em>",sp4d:"Dust, crumbs and marks gone in a single programme.",sp5t:"Then it heads home <em>to recharge.</em>",sp5d:"Mission complete. You didn’t lift a finger.",sp5c:"Choose my robot",hs0:"On dock",hcl:"cleaned",hbt:"battery",chT:"Choose your <em>MAXIS</em>",chS:"Tap a robot to discover it.",chD:"Drag to spin 360°",chN:"Illustrative 3D models, provisional names."}};
+Object.assign(T.ar,ST.ar);Object.assign(T.en,ST.en);
+Object.assign(T.ar,{cpT:"قارن <em>بين الموديلات</em>",cu0:"الفضاءات الكبرى",cu1:"المنزل",cu2:"المنزل",cr1:"ملاحة بالليدار والكاميرات",cr2:"الشفط",cr3:"غسل الأرضيات",cr4:"فرشاتان جانبيتان، قدرة كبيرة",cr5:"محطة تفريغ ذاتي",cr6:"عودة تلقائية إلى القاعدة",cr7:"تحكم عبر تطبيق MAXIS",cr8:"تسيير أسطول في عدة مواقع",cpN:"مواصفات تقريبية، تُؤكَّد حسب الوثيقة التقنية النهائية."});
+Object.assign(T.en,{cpT:"Compare <em>the models</em>",cu0:"Large spaces",cu1:"Home",cu2:"Home",cr1:"Lidar + camera navigation",cr2:"Vacuuming",cr3:"Floor mopping",cr4:"Twin side brushes, high throughput",cr5:"Self-emptying station",cr6:"Automatic return to base",cr7:"MAXIS app control",cr8:"Multi-site fleet management",cpN:"Indicative features, to be confirmed against the final spec sheet."});
+T.fr={};$$('[data-i]').forEach(e=>{const k=e.dataset.i;if(!(k in T.fr))T.fr[k]=e.innerHTML});
+$$('[data-ph]').forEach(e=>T.fr[e.dataset.ph]=e.placeholder);
+
+const MK={fr:[
+ {h:"Marché professionnel",w:["Hôtels","Centres commerciaux","Grandes entreprises","Santé","Commerce"],n:["Productivité","Gagner du temps","Réduire les coûts"],a:"Démonstrations sur site et partenariats avec les sociétés de nettoyage.",i:"media/mall.jpg"},
+ {h:"Marché des particuliers",w:["Ménages urbains","Appartements","Villas","Amateurs de nouvelles technologies"],n:["Simplifier le quotidien","Gagner du temps","Une maison toujours propre"],a:"Vidéos de démonstration, réseaux sociaux et campagnes dans les grandes villes.",i:"media/r-d193.jpg"}],
+ar:[{h:"السوق المهني",w:["الفنادق","المراكز التجارية","الشركات الكبرى","الصحة","التجارة"],n:["الإنتاجية","ربح الوقت","تقليص التكاليف"],a:"عروض ميدانية وشراكات مع شركات التنظيف.",i:"media/mall.jpg"},
+ {h:"سوق الأفراد",w:["الأسر الحضرية","الشقق","الفيلات","محبو التكنولوجيا"],n:["تبسيط الحياة اليومية","ربح الوقت","بيت نظيف دائماً"],a:"فيديوهات توضيحية، شبكات التواصل وحملات في المدن الكبرى.",i:"media/r-d193.jpg"}],
+en:[{h:"Professional market",w:["Hotels","Shopping centres","Large companies","Healthcare","Retail"],n:["Productivity","Save time","Cut costs"],a:"On-site demos and partnerships with cleaning companies.",i:"media/mall.jpg"},
+ {h:"Household market",w:["Urban households","Apartments","Villas","Tech enthusiasts"],n:["Simplify daily life","Save time","An always-clean home"],a:"Demo videos, social media and campaigns in the major cities.",i:"media/r-d193.jpg"}]};
+const PR={fr:[
+ {d:"Autolaveuses et balayeuses autonomes qui nettoient centres commerciaux, hôtels et grands sites, de jour comme de nuit, avec des itinéraires qui s’adaptent à l’affluence.",k:[["Pour","Centres commerciaux, hôtels, grandes entreprises"],["Missions","Balayage, lavage, nettoyage de nuit"],["Atout","Itinéraires adaptés à l’affluence"]],i:"media/mall.jpg"},
+ {d:"Un robot qui aspire, lave et retourne seul à sa station, piloté depuis l’application MAXIS.",k:[["Pour","Appartements et villas"],["Missions","Aspiration, lavage, retour à la base"],["Atout","Plus de temps pour vous"]],i:"media/p-r1-bg.jpg"},
+ {d:"Lidar, caméras et IA embarquée cartographient un site, repèrent personnes et obstacles et planifient un trajet sûr en temps réel.",k:[["Capteurs","Lidar 3D, caméras de profondeur"],["Calcul","IA embarquée, sans dépendance au cloud"],["Atout","Trajectoires sûres autour des personnes"]],i:"media/sensors.jpg"}],
+ar:[{d:"آلات غسل وكنس ذاتية تنظف المراكز التجارية والفنادق والمواقع الكبرى ليلاً ونهاراً، بمسارات تتأقلم مع حركة الناس.",k:[["لمن","المراكز التجارية، الفنادق، الشركات الكبرى"],["المهام","الكنس، الغسل، التنظيف الليلي"],["الميزة","مسارات تتأقلم مع الازدحام"]],i:"media/mall.jpg"},
+ {d:"روبوت يشفط ويغسل ويعود وحده إلى قاعدته، ويُتحكَّم فيه من تطبيق MAXIS.",k:[["لمن","الشقق والفيلات"],["المهام","الشفط، الغسل، العودة للقاعدة"],["الميزة","وقت أكثر لك"]],i:"media/p-r1-bg.jpg"},
+ {d:"الليدار والكاميرات والذكاء الاصطناعي المدمج ترسم خريطة الموقع، ترصد الأشخاص والعوائق وتخطط مساراً آمناً في الوقت الحقيقي.",k:[["المستشعرات","ليدار ثلاثي الأبعاد، كاميرات عمق"],["المعالجة","ذكاء مدمج بدون الاعتماد على السحابة"],["الميزة","مسارات آمنة حول الأشخاص"]],i:"media/sensors.jpg"}],
+en:[{d:"Autonomous scrubbers and sweepers that clean malls, hotels and large sites day or night, with routes that adapt to foot traffic.",k:[["For","Malls, hotels, large companies"],["Jobs","Sweeping, scrubbing, overnight cleaning"],["Edge","Routes that adapt to foot traffic"]],i:"media/mall.jpg"},
+ {d:"A robot that vacuums, mops and returns to its dock on its own, controlled from the MAXIS app.",k:[["For","Apartments and villas"],["Jobs","Vacuuming, mopping, auto-dock"],["Edge","More time for you"]],i:"media/p-r1-bg.jpg"},
+ {d:"Lidar, cameras and onboard AI map a site, spot people and obstacles, and plan a safe path in real time.",k:[["Sensors","3D lidar, depth cameras"],["Compute","Onboard AI, no cloud dependency"],["Edge","Safe paths around people"]],i:"media/sensors.jpg"}]};
+['fr','ar','en'].forEach(l=>{PR[l][0].i='media/p-pro-bg.jpg';PR[l][1].i='media/p-r1-bg.jpg'});
+const CITY={fr:["Nord · porte de l’Europe","Capitale","Capitale économique","Sud · tourisme et hôtellerie"],ar:["الشمال · بوابة أوروبا","العاصمة","العاصمة الاقتصادية","الجنوب · السياحة والفنادق"],en:["North · gateway to Europe","Capital","Economic capital","South · tourism and hotels"]};
+const CN={fr:["Tanger","Rabat","Casablanca","Marrakech"],ar:["طنجة","الرباط","الدار البيضاء","مراكش"],en:["Tangier","Rabat","Casablanca","Marrakech"]};
+
+let L='fr',mk=0,city=2;
+function setLang(l){L=T[l]?l:'fr';const d=T[L];
+  document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';
+  $$('[data-i]').forEach(e=>{const v=d[e.dataset.i]??T.fr[e.dataset.i];if(v!=null)e.innerHTML=v});
+  $$('[data-ph]').forEach(e=>e.placeholder=d[e.dataset.ph]??T.fr[e.dataset.ph]);
+  $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+  renderMk();renderCities();try{localStorage.setItem('mx-lang',L)}catch(e){}document.dispatchEvent(new Event('mx-lang'))}
+$$('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+
+/* ---------- markets ---------- */
+const chk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke-width="1.5"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function renderMk(){const m=MK[L][mk];$('#mkh').textContent=m.h;$('#mkw').innerHTML=m.w.map(x=>`<span>${esc(x)}</span>`).join('');
+  $('#mkn').innerHTML=m.n.map(x=>`<li>${chk}<span>${esc(x)}</span></li>`).join('');$('#mka').textContent=m.a;
+  const im=$('#mki');if(!im.src.endsWith(m.i)){im.style.opacity=0;setTimeout(()=>{im.src=m.i;im.style.opacity=1},250)}
+  $$('[data-m]').forEach(b=>b.setAttribute('aria-selected',+b.dataset.m===mk))}
+$$('[data-m]').forEach(b=>b.onclick=()=>{mk=+b.dataset.m;renderMk()});
+
+/* ---------- cities ---------- */
+function renderCities(){$('#clist').innerHTML=CN[L].map((n,i)=>`<li><button data-cb="${i}" aria-pressed="${i===city}"><strong>${esc(n)}</strong><span>${esc(CITY[L][i])}</span></button></li>`).join('');
+  $$('.pin').forEach(p=>{p.classList.toggle('on',+p.dataset.c===city);p.querySelector('text').textContent=CN[L][+p.dataset.c]})}
+const pickCity=i=>{city=i;renderCities();$('#city').value=CN.fr[i]};
+document.addEventListener('click',e=>{const c=e.target.closest('[data-cb],.pin');if(c)pickCity(+(c.dataset.cb??c.dataset.c))});
+
+/* ---------- product dialog ---------- */
+const pd=$('#pd');let curP=0;
+$$('[data-p]').forEach(c=>c.onclick=()=>{curP=+c.dataset.p;const p=PR[L][curP];$('#pdi').src=p.i;$('#pdi').alt='';
+  $('#pdt').textContent=T[L]['p'+curP+'t']??T.fr['p'+curP+'t'];$('#pdd').textContent=p.d;
+  $('#pds').innerHTML=p.k.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');pd.showModal()});
+$('#pdc').onclick=()=>{$('#prod').value=String(curP);pd.close()};
+document.addEventListener('click',e=>{if(e.target.closest('[data-close]'))e.target.closest('dialog').close();
+  if(e.target.tagName==='DIALOG'){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}});
+
+/* ---------- reel ---------- */
+const reel=$('#reel'),rv=$('#rv'),v=$('#v');
+$$('[data-reel]').forEach(b=>b.onclick=()=>{rv.src='media/reel.mp4';reel.showModal();rv.play().catch(()=>{})});
+reel.addEventListener('close',()=>{rv.pause();rv.removeAttribute('src');rv.load()});
+
+/* ---------- header, menu, scrollspy ---------- */
+const hd=$('#hd'),menu=$('#menu');
+const setMenu=o=>{menu.classList.toggle('open',o);menu.setAttribute('aria-hidden',!o)};
+$('#burger').onclick=()=>setMenu(true);$('#mx').onclick=()=>setMenu(false);
+menu.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+const secs=['robots','techno','marches','histoire','vision','app'];
+const onScroll=()=>{hd.classList.toggle('solid',scrollY>40);const y=scrollY+innerHeight*.35;let cur=null;
+  secs.forEach(id=>{const el=$('#'+id);if(el&&el.offsetTop<=y)cur=id});
+  $$('.nav a').forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+cur))};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* ---------- timeline nav ---------- */
+const tl=$('#tl');const stepTl=d=>{const w=tl.querySelector('.ev').offsetWidth+18;tl.scrollBy({left:(L==='ar'?-d:d)*w,behavior:rm?'auto':'smooth'})};
+$('#tlp').onclick=()=>stepTl(-1);$('#tln').onclick=()=>stepTl(1);
+
+/* ---------- reveal & counters ---------- */
+const count=b=>{const n=+b.dataset.n,suf=b.dataset.suf||'',plain='plain' in b.dataset,t0=performance.now(),D=rm?0:1600,from=plain?1990:0;
+  (function f(t){const p=D?Math.min(1,(t-t0)/D):1,k=1-Math.pow(1-p,3);b.innerHTML=Math.round(from+(n-from)*k)+(suf?`<small>${suf}</small>`:'');if(p<1)requestAnimationFrame(f)})(t0)};
+const ring=()=>{$('#arc').style.strokeDashoffset=326.7*(1-.9);const b=$('#ringn'),t0=performance.now(),D=rm?0:2000;(function f(t){const p=D?Math.min(1,(t-t0)/D):1;b.textContent=Math.round(90*(1-Math.pow(1-p,3)))+'%';if(p<1)requestAnimationFrame(f)})(t0)};
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const t=en.target;t.classList.add('in');io.unobserve(t);
+  const b=t.querySelector('b[data-n]');if(b)count(b);if(t.classList.contains('ring'))ring()}),{threshold:.15});
+$$('.rv').forEach(el=>io.observe(el));
+
+/* ---------- form ---------- */
+const f=$('#f');
+f.onsubmit=e=>{e.preventDefault();f.classList.add('chk');if(!f.checkValidity()){f.querySelector(':invalid').focus();return}
+  const btn=f.querySelector('.send');btn.disabled=true;btn.classList.add('busy');
+  setTimeout(()=>{btn.disabled=false;btn.classList.remove('busy');$('#formw').hidden=true;$('#ok').hidden=false;f.reset();f.classList.remove('chk')},900)};
+$('#again').onclick=()=>{$('#ok').hidden=true;$('#formw').hidden=false};
+$('#yr').textContent=new Date().getFullYear();
+
+/* ---------- app link ---------- */
+const APP_URL='https://claude.ai/artifact/RpjpS7Rm2DW6t9ewGEuaDP';if(APP_URL)$('#appLink').href=APP_URL;else $('#appLink').removeAttribute('target');
+
+let saved='fr';try{saved=localStorage.getItem('mx-lang')||(navigator.language||'fr').slice(0,2)}catch(e){}
+setLang(T[saved]||saved==='fr'?saved:'fr');
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="story.js"></script>
+</body>
 </html>
